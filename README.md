@@ -2,7 +2,7 @@
 
 Dataset, scripts and an interactive site on which parts of India's protected heritage are documented, protected, funded and visited.
 
-**Site:** https://sumeghp.github.io/india-monuments-visitors/ ([2D version](https://sumeghp.github.io/india-monuments-visitors/portal/) · [3D version](https://sumeghp.github.io/india-monuments-visitors/portal-v2/))
+**Site:** https://sumegh.in/india-monuments-visitors/ ([2D version](https://sumegh.in/india-monuments-visitors/portal/) · [3D version](https://sumegh.in/india-monuments-visitors/portal-v2/))
 
 Dataset v0.1, 5 December 2026.
 

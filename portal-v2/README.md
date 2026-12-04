@@ -8,7 +8,7 @@ Same data as `../portal` (v1), shown as a full-screen three.js scene styled as a
 - Forgotten: draws a protected monument more than 5 km from any ticketed site; the view moves to it and marks it with a pin.
 
 Built with three.js 0.160.0 and OrbitControls, bundled into vendor/three-bundle.js so the page needs no CDN. Needs WebGL.
-Live at https://sumeghp.github.io/india-monuments-visitors/portal-v2/
+Live at https://sumegh.in/india-monuments-visitors/portal-v2/
 Preview locally: `cd portal-v2 && python3 -m http.server 8000`, then open http://localhost:8000.
 Data files are copies of `../portal/data/monuments.json` and `ticketed.json` (rebuild with `scripts/build_portal_data.py`, then copy).
 Not yet in v2: the Care chapter (ASI circles: staff, spending) from v1.

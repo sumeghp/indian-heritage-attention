@@ -8,7 +8,7 @@ Interactive companion to the heritage-attention paper.
   - `ticketed.json`: the 145 ticketed monuments with Indian and foreign visitors, 2023-24 and 2024-25
   - `circles.json`: the 38 ASI circles (protected, staff, spending, visits)
 
-Live at https://sumeghp.github.io/india-monuments-visitors/portal/
+Live at https://sumegh.in/india-monuments-visitors/portal/
 To preview it locally: `cd portal && python3 -m http.server 8000`, then open http://localhost:8000.
 (Opening index.html straight from Finder won't load the data, because browsers block file:// fetches.)
 
