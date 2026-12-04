@@ -1,0 +1,6 @@
+SELECT ?item ?itemLabel ?asiId ?coord ?distLabel WHERE {
+  ?item wdt:P1371 ?asiId .
+  OPTIONAL { ?item wdt:P625 ?coord }
+  OPTIONAL { ?item wdt:P131 ?dist . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}

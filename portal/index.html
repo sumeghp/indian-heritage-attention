@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protected Monuments and Visitors in India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a newspaper data desk exhibit: pictures first, words only when asked for
+   IDEA a survey register as an instrument: slate section bar, each chapter one large working figure, ink captions on demand
+   PICTURE per chapter: true-area funnel, ranked visits with cumulative line, monument-drawn map, circle scatter, a drawn monument
+   COLOUR white ground, cool ink, ultramarine accent for attention, cool grey for the unvisited, slate for foreign visitors
+   TYPE Schibsted Grotesk for display and numbers, Source Sans 3 for text
+   LAYOUT one-screen app: slim top bar with chapters, the figure fills the rest, a caption card slides in on click */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1318);--ink:light-dark(#151a21,#e9edf2);--mute:light-dark(#5f6873,#9aa4b0);--rule:light-dark(#e3e6ea,#252c35);--panel:light-dark(#f3f5f7,#161b22);--red:light-dark(#2340c8,#7c93ff);--stone:light-dark(#c3c8ce,#4a525c);--blue:light-dark(#151a21,#dfe5ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.disp{font-family:Archivo,Inter,sans-serif;font-stretch:80%;letter-spacing:-.02em;line-height:1.05}
+button,select,input{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--mute)}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chead{padding:8px 0 6px}
+.ct{font:700 18px/1.25 "Schibsted Grotesk",sans-serif;letter-spacing:-.01em;margin:0}
+.leg,.cs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:5px;font-size:14px;color:var(--mute)}
+.sw{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+.ln{display:inline-block;width:18px;height:0;border-top:2px solid var(--ink);margin-right:6px;vertical-align:4px}
+#cread{left:auto;right:6%;top:42%;text-align:right}#cread b{font-size:clamp(30px,4.6vw,48px)}#cread span{margin-left:auto}
+@media(max-width:600px){.ct{font-size:16px}.leg,.cs{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:center;gap:14px;padding:10px max(3vw,14px);border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.bar .t{font-size:16px;font-weight:600;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+nav button{flex:none;min-height:36px;padding:0 12px;font-size:14px}
+#help{width:40px;padding:0;font-weight:600;flex:none}
+@media(max-width:700px){.bar{gap:8px}nav{order:3;width:100%}}
+</style>
+<header class="bar">
+  <span class="t">Protected Monuments and Visitors in India</span>
+  <nav id="nav" aria-label="Chapters">
+    <button data-ch="scale">Scale</button><button data-ch="crowds">Crowds</button><button data-ch="map">Map</button>
+    <button data-ch="care">Care</button><button data-ch="meet">Forgotten</button><button data-ch="sources">Sources</button>
+  </nav>
+  <button id="help" aria-label="What am I looking at?" title="What am I looking at?">?</button>
+</header>
+
+<style>
+main{position:relative;overflow:hidden}
+.ch{position:absolute;inset:0;display:none;grid-template-rows:auto auto minmax(0,1fr);padding:12px max(3vw,14px) 14px}
+.ch.on{display:grid;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:40px}
+.tools .sp{flex:1}
+.fig{position:relative;min-height:0}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.read{position:absolute;left:0;top:4px;pointer-events:none;opacity:0;transition:opacity .2s}
+.read.on{opacity:1}
+.read b{display:block;font-size:clamp(34px,6vw,64px);font-weight:800;color:var(--red)}
+.read span{font-size:15px;color:var(--mute);display:block;max-width:44em}
+.hint{position:absolute;right:0;bottom:0;font-size:13px;color:var(--mute);pointer-events:none;transition:opacity .4s}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;max-width:240px;display:none;z-index:3}
+</style>
+
+<style>
+#card{position:absolute;right:max(3vw,14px);bottom:14px;width:min(380px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:18px 20px 16px;box-shadow:0 8px 28px rgb(0 0 0 / .12);z-index:5;transform:translateY(16px);opacity:0;pointer-events:none;transition:.25s ease}
+#card.on{transform:none;opacity:1;pointer-events:auto}
+#card h3{font-size:26px;font-weight:750;margin:2px 32px 8px 0}#card h3.long{font-size:19px;line-height:1.15}
+#card .k{font-size:13px;color:var(--mute)}
+#card p{margin:.4em 0;font-size:15px}
+#card dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;margin:10px 0 4px;font-size:15px}
+#card dt{color:var(--mute)}#card dd{margin:0;text-align:right}
+#card .x{position:absolute;right:10px;top:10px;width:36px;height:36px;min-height:0;padding:0;border:0;font-size:20px}
+@media(max-width:600px){#card{left:8px;right:8px;width:auto;bottom:8px;max-height:55%}}
+</style>
+<main id="stage">
+
+  <section class="ch" id="ch-scale" aria-label="Scale">
+    <div class="tools"></div>
+    <div class="chead"><h2 class="ct">How many monuments are documented, published, protected and ticketed</h2><p class="cs">Square area is proportional to the number of monuments. Click a square for its source.</p></div>
+    <div class="fig" id="fscale"><svg id="fsvg" role="img" aria-label="Documented, published, protected and ticketed monuments as squares of true area"></svg></div>
+  </section>
+
+  <section class="ch" id="ch-crowds" aria-label="Crowds">
+    <div class="tools">
+      <button data-y="24" aria-pressed="true">2024-25</button><button data-y="23" aria-pressed="false">2023-24</button>
+      <span style="width:8px"></span>
+      <button data-w="t" aria-pressed="true">All</button><button data-w="d" aria-pressed="false">Indian</button><button data-w="f" aria-pressed="false">Foreign</button>
+      <span class="sp"></span>
+      <input id="q" type="search" placeholder="Find a monument" aria-label="Find a monument" style="width:12em">
+    </div>
+    <div class="chead"><h2 class="ct" id="ctitle">Visits to each ticketed monument, 2024-25</h2><div class="leg" id="cleg"></div></div>
+    <div class="fig" id="fcrowd"><svg id="csvg" role="img" aria-label="Ticketed monuments ranked by visits, with cumulative share line"></svg>
+      <div class="read" id="cread"><b class="disp num" id="cval"></b><span id="clab"></span></div></div>
+  </section>
+
+  <section class="ch" id="ch-map" aria-label="Map">
+    <div class="tools">
+      <button id="tPrecise" aria-pressed="false">Precise locations only</button>
+      <button id="tTick" aria-pressed="true">Ticketed sites</button>
+      <button id="tDots" aria-pressed="true">Protected sites</button>
+    </div>
+    <div class="chead"><h2 class="ct">Where the centrally protected monuments are, and how many people visit the ticketed ones</h2><div class="leg" id="mleg"></div></div>
+    <div class="fig" id="fmap"><canvas id="mc" aria-label="Map of India drawn only from protected monument locations"></canvas><div id="tip"></div>
+      <div class="read" id="mread"><b class="disp num" id="mval"></b><span id="mlab"></span></div></div>
+  </section>
+
+  <section class="ch" id="ch-care" aria-label="Care">
+    <div class="tools">
+      <button data-m="v" aria-pressed="true">Visits</button><button data-m="spm" aria-pressed="false">Spend per monument</button>
+      <button data-m="stm" aria-pressed="false">Staff per monument</button><button data-m="vac" aria-pressed="false">Vacant posts</button>
+      <span class="sp"></span><button id="tTable" aria-pressed="false">Table</button>
+    </div>
+    <div class="chead"><h2 class="ct" id="stitle"></h2><div class="leg"><span><i class="sw" style="background:var(--red);opacity:.6;border-radius:50%"></i>One ASI circle</span><span>Dot size = conservation spending, 2024-25</span><span><i class="sw" style="background:var(--stone);border-radius:50%"></i>Circle with no ticketed monument</span><span>Tap a dot for details</span></div></div>
+    <div class="fig" id="fcare"><svg id="ssvg" role="img" aria-label="ASI circles: protected monuments against the chosen measure"></svg>
+      <div id="tbl" hidden style="position:absolute;inset:0;overflow:auto;background:var(--bg);z-index:2"></div></div>
+  </section>
+
+  <section class="ch" id="ch-meet" aria-label="Forgotten">
+    <div class="tools"></div>
+    <div class="chead"><h2 class="ct">A protected monument with no ticketed site within 5 km, chosen at random</h2><div class="leg"><span><i class="sw" style="background:var(--stone);border-radius:50%"></i>All protected monuments</span><span><i class="sw" style="background:var(--red);border-radius:50%"></i>The monument drawn</span></div></div>
+    <div class="fig" id="fmeet"><svg id="misvg" role="img" aria-label="Where the drawn monument is"></svg>
+      <div style="position:absolute;inset:0;display:grid;place-items:center;pointer-events:none">
+        <button id="draw" style="pointer-events:auto;min-height:64px;padding:0 30px;font-size:19px;font-weight:600;background:var(--red);color:#fff;border-color:var(--red)">Draw a monument nobody queues for</button></div></div>
+  </section>
+
+  <section class="ch" id="ch-sources" aria-label="Sources" style="overflow:auto">
+    <div class="tools"></div><div></div>
+    <div style="max-width:900px">
+      <h2 class="disp" style="font-size:36px;margin:6px 0 10px">Sources and caveats</h2>
+      <ol style="padding-left:1.2em">
+        <li>Archaeological Survey of India, <i>Centrally Protected Monuments/Sites: State-wise and Circle-wise</i> (3,698 entries).</li>
+        <li>Ministry of Culture replies in Parliament, March 2026: protected monuments, staff, footfall and conservation spending by circle.</li>
+        <li>Ministry of Tourism, <i>India Tourism Data Compendium 2025</i>, Table 4.2.3: visitors to each ticketed monument, 2023-24 and 2024-25.</li>
+        <li>Lok Sabha Unstarred Question 1177 (28 July 2025): NMMA records published online. PIB backgrounder (March 2026): NMMA records documented.</li>
+        <li>Wikidata (CC0), for monument coordinates only.</li>
+      </ol>
+      <ul style="padding-left:1.2em">
+        <li>The ASI list gives 3,698 protected monuments; Parliament's March 2026 reply gives 3,686. The map uses the list; the circle chart uses the reply.</li>
+        <li>About two thirds of locations are precise; the rest sit at the town or district centre. "Precise locations only" on the map shows the difference.</li>
+        <li>Puri's conservation spending is reported within Bhubaneswar, so their spend per monument is shared across both circles.</li>
+        <li>One Agra entry, listed only as "Mausoleum", cannot be identified and is not mapped. Mattancherry Palace reported no visitor numbers.</li>
+        <li>Companion to a paper in preparation; data, scripts and codebook accompany it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <aside id="card" aria-live="polite"><button class="x" id="cx" aria-label="Close">×</button><div id="cbody"></div></aside>
+</main>
+
+<style>
+:root{--slate:#17212b;--slate2:#243241;--red2:#8ea2ff}
+body{font-family:"Source Sans 3",system-ui,sans-serif;font-size:16px}
+.disp{font-family:"Schibsted Grotesk",sans-serif;font-stretch:normal;letter-spacing:-.025em}
+svg text{font-family:"Source Sans 3",sans-serif;font-size:13.5px}
+button,select,input{border-radius:4px;font-family:inherit}
+button[aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:#fff}
+.bar{background:var(--slate);border-bottom:0;padding-top:0;padding-bottom:0;min-height:56px}
+.bar .t{color:#fff;font:600 16px/1 "Schibsted Grotesk",sans-serif;letter-spacing:-.01em}
+nav{gap:2px;align-self:stretch}
+nav button{background:transparent;border:0;border-radius:0;color:rgb(255 255 255 / .68);min-height:56px;padding:0 14px;font-size:15px;box-shadow:none}
+nav button:hover{color:#fff}
+nav button[aria-pressed=true]{background:transparent;color:#fff;box-shadow:inset 0 -3px 0 var(--red2)}
+#help{background:transparent;color:#fff;border-color:rgb(255 255 255 / .35);border-radius:50%}
+#help:hover{border-color:#fff}
+.tools{padding-top:4px}
+.tools button{background:transparent}
+.tools button[aria-pressed=true]{background:var(--slate);color:#fff}
+.read b{font-family:"Schibsted Grotesk",sans-serif;font-weight:800;letter-spacing:-.03em;font-variant-numeric:normal}
+#card h3.num{font-variant-numeric:normal}
+.read span{font-size:16px}
+.hint{font-size:14px}
+#card{background:var(--slate);color:#eef1f5;border:0;border-radius:6px;box-shadow:none;padding:20px 22px 18px}
+#card h3{font-family:"Schibsted Grotesk",sans-serif;font-weight:700;letter-spacing:-.02em;color:#fff}
+#card .k,#card dt{color:rgb(238 241 245 / .62)}
+#card p{color:#dfe4ea}
+#card a{color:var(--red2)!important}
+#card .x{color:#fff;background:transparent}
+#card button{color:#fff;background:transparent;border-color:rgb(255 255 255 / .3)}
+#card button:hover{border-color:#fff}
+#card table td,#card table th{border-color:rgb(255 255 255 / .15)}
+#tip{background:var(--slate)}
+@media(max-width:700px){.bar{min-height:0;padding-top:10px;flex-wrap:wrap}.bar .t{flex:1;white-space:normal;font-size:15px;line-height:1.25}#help{order:2}nav{order:3}nav button{min-height:46px}}
+</style>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n==null?'–':Math.round(n).toLocaleString('en-IN');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const color=v=>{const d=document.createElement('i');d.style.color=`var(${v})`;document.body.append(d);const c=getComputedStyle(d).color;d.remove();return c};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=[],M=null,C=[],ch='scale';
+
+/* card */
+const card=$('#card');
+const show=h=>{const b=$('#cbody');b.innerHTML=h;const t=b.querySelector('h3');if(t&&t.textContent.length>60)t.classList.add('long');card.classList.add('on')};
+const hide=()=>card.classList.remove('on');
+$('#cx').addEventListener('click',hide);
+addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+const ABOUT={
+ scale:`<div class="k">Scale</div><h3 class="disp">From the register to the ticket counter</h3><p>Four counts of India's built heritage, drawn as squares of true area. NMMA has documented about 1.84 lakh monuments; 11,406 of those records are online; ASI protects 3,698; 145 sell tickets.</p><p class="k">The groups come from different registers and overlap only partly.</p>`,
+ crowds:`<div class="k">Crowds</div><h3 class="disp">A few sites take most of the visitors</h3><p>Each bar is a ticketed monument, ranked by visits. The dark line adds them up: follow it to see how much of all visiting the top few monuments take.</p><p class="k">The dark lower part of each bar is foreign visitors.</p>`,
+ map:`<div class="k">Map</div><h3 class="disp">A country drawn by its monuments</h3><p>No outline is drawn: each grey dot is a centrally protected monument, and together they trace India. Red circles are the ticketed sites, their area set by visits in 2024-25.</p>`,
+ care:`<div class="k">Care</div><h3 class="disp">Who looks after what</h3><p>Each circle is one of ASI's administrative circles, placed by how many monuments it protects. Switch the measure to compare visits, money and staff. Circle size is conservation spending in 2024-25.</p>`,
+ meet:`<div class="k">Forgotten</div><h3 class="disp">The long tail</h3><p>Most protected monuments sell no ticket and appear in no visitor statistics. Draw one at random from the official register: only monuments more than 5 km from any ticketed site are in the draw.</p>`,
+ sources:`<div class="k">Sources</div><h3 class="disp">Where the numbers come from</h3><p>Official registers, parliamentary replies and the Tourism Ministry's data compendium; Wikidata for coordinates only.</p>`};
+$('#help').addEventListener('click',()=>card.classList.contains('on')&&$('#cbody').dataset.h===ch?hide():(show(ABOUT[ch]),$('#cbody').dataset.h=ch));
+
+/* chapters */
+const go=c=>{if(!ABOUT[c])c='scale';ch=c;$$('.ch').forEach(s=>s.classList.toggle('on',s.id==='ch-'+c));
+  $$('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch===c));hide();$('#cbody').dataset.h='';
+  requestAnimationFrame(()=>{DRAW[c]?.();if(c==='map')growMap()})};
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.ch});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+/* 1 scale */
+const STG=[[184000,'NMMA built-heritage records documented','documented'],[11406,'NMMA records published online','published'],[3698,'monuments protected by ASI','protected'],[145,'monuments that sell tickets','ticketed']];
+const NOTE=['The National Mission on Monuments and Antiquities, set up in 2007, has documented about 1.84 lakh monuments, sites and buildings (PIB, March 2026).',
+ 'Only 11,406 of those records are published on NMMA\'s website (Lok Sabha, July 2025): about 6%. Most of the record is not public.',
+ 'The Archaeological Survey of India protects 3,698 monuments of national importance, about 2% of what NMMA has documented.',
+ 'Only 145 protected monuments sell tickets and appear in visitor statistics: 0.08% of the documented total.'];
+let sSel=-1,sAnim=0;
+const fsvg=$('#fsvg');
+const SNAME=['Documented by NMMA','Published online by NMMA','Protected by ASI','Sell tickets'];
+const drawScale=()=>{const W=fsvg.clientWidth,H=fsvg.clientHeight;if(!W)return;const nar=W<560,S=Math.max(120,Math.min(W-(nar?118:260),H-16)),x0=nar?4:Math.max(4,(W-S-260)/2),y0=H-8;
+  const ys=STG.map(([v])=>y0-Math.max(S*Math.sqrt(v/STG[0][0]),3));const ly=[...ys];ly[3]=Math.min(ly[3],H-26);for(let i=ly.length-1;i>0;i--)if(ly[i-1]>ly[i]-36)ly[i-1]=ly[i]-36;
+  const NM=nar?['Documented','Published','Protected','Ticketed']:SNAME;
+  const labels=STG.map(([v],i)=>{const s=y0-ys[i],lx=x0+S+16;return `<line x1="${x0+s}" y1="${ys[i]}" x2="${lx-4}" y2="${ly[i]+3}" stroke="var(--mute)" stroke-dasharray="2 3"/><text x="${lx}" y="${ly[i]+2}" style="font-weight:600;font-size:14px">${NM[i]}</text><text x="${lx}" y="${ly[i]+19}" style="fill:var(--mute)">${fmt(v)}</text>`}).join('');
+  fsvg.innerHTML=STG.map(([v],i)=>{const s=Math.max(S*Math.sqrt(v/STG[0][0]),3),on=sSel===i,dim=sSel>=0&&!on,c=i>=2?'var(--red)':'var(--stone)';
+    return `<rect data-i="${i}" x="${x0}" y="${y0-s}" width="${s}" height="${s}" rx="${i===3?1:2}" fill="${c}" fill-opacity="${on?(i>=2?.95:.6):(i>=2?.6:.25)+(dim?-.1:0)}" stroke="${on?'var(--ink)':'var(--bg)'}" stroke-width="${on?2:1.5}" style="cursor:pointer;transition:fill-opacity .3s"/>`}).join('')
+   +(sSel===3?`<circle cx="${x0+2}" cy="${y0-2}" r="16" fill="none" stroke="var(--red)" stroke-width="2"/>`:'')+labels};
+const pickScale=i=>{sSel=i;drawScale();const to=STG[i][0];
+  show(`<div class="k">${i+1} of 4 · ${STG[i][2]}</div><h3 class="disp num">${fmt(to)}</h3><p>${NOTE[i]}</p><div style="display:flex;gap:8px;margin-top:10px">${i?`<button data-s="${i-1}">← Back</button>`:''}${i<3?`<button data-s="${i+1}">Next →</button>`:''}</div>`)};
+fsvg.addEventListener('click',e=>{const r=e.target.closest('rect');if(r)pickScale(+r.dataset.i)});
+$('#cbody').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b)pickScale(+b.dataset.s)});
+
+/* 2 crowds */
+let yr='24',who='t',cList=[],cHi=-1,cGeom=null;
+const val=(t,y,w)=>{const d=t['d'+y],f=t['f'+y];if(d==null)return null;return w==='d'?d:w==='f'?f:d+f};
+const csvg=$('#csvg');
+const drawCrowds=()=>{if(!T.length)return;const W=csvg.clientWidth,H=csvg.clientHeight;if(!W)return;
+  cList=T.map(t=>({t,v:val(t,yr,who)})).filter(o=>o.v!=null).sort((a,b)=>b.v-a.v);
+  const tot=cList.reduce((s,o)=>s+o.v,0),n=cList.length,m={l:W<600?50:66,r:W<600?40:52,t:34,b:52},w=W-m.l-m.r,h=H-m.t-m.b,bw=w/n,max=cList[0].v;
+  const yl=yr==='24'?'2024-25':'2023-24';$('#ctitle').textContent=`${who==='f'?'Foreign visits':who==='d'?'Indian visits':'Visits'} to each ticketed monument, ${yl}`;
+  $('#cleg').innerHTML=(who==='t'?'<span><i class="sw" style="background:var(--red)"></i>Indian visitors</span><span><i class="sw" style="background:var(--blue)"></i>Foreign visitors</span>':`<span><i class="sw" style="background:${who==='f'?'var(--blue)':'var(--red)'}"></i>${who==='f'?'Foreign':'Indian'} visitors</span>`)+'<span><i class="ln"></i>Running total: share of all visits (right axis)</span><span>Move along the bars; tap one for details</span>';
+  let c=0,line='',bars='';const q=$('#q').value.trim().toLowerCase();
+  cList.forEach((o,i)=>{c+=o.v;o.cum=c/tot;const x=m.l+i*bw,bh=o.v/max*h,fh=who==='t'?o.t['f'+yr]/max*h:0,hit=q&&(o.t.n.toLowerCase().includes(q)||o.t.c.toLowerCase().includes(q));
+    bars+=`<rect x="${x+.5}" y="${m.t+h-bh}" width="${Math.max(bw-1,.8)}" height="${bh}" fill="${hit?'var(--ink)':who==='f'?'var(--blue)':'var(--red)'}" fill-opacity="${q&&!hit?.25:i===cHi?1:.8}"/>`;
+    if(fh>.5)bars+=`<rect x="${x+.5}" y="${m.t+h-fh}" width="${Math.max(bw-1,.8)}" height="${fh}" fill="var(--blue)" fill-opacity="${q&&!hit?.25:.9}"/>`;
+    line+=`${i?'L':'M'}${(x+bw/2).toFixed(1)},${(m.t+h-o.cum*h).toFixed(1)} `});
+  cGeom={m,w,h,bw,n,tot};
+  const nice=x=>{const e=10**Math.floor(Math.log10(x)),f=x/e;return(f<=1?1:f<=2?2:f<=5?5:10)*e},st=nice(max/4),lk=v=>v>=1e5?(v/1e5).toLocaleString('en-IN',{maximumFractionDigits:1})+' lakh':fmt(v);
+  let g='';for(let v=0;v<=max;v+=st){const y=m.t+h-v/max*h;g+=`<line x1="${m.l}" x2="${m.l+w}" y1="${y}" y2="${y}" stroke="var(--rule)"/><text x="${m.l-6}" y="${y+4}" text-anchor="end" style="fill:var(--mute)">${lk(v)}</text>`}
+  [0,.5,1].forEach(p=>g+=`<text x="${m.l+w+6}" y="${m.t+h-p*h+4}" style="fill:var(--mute)">${p*100}%</text>`);
+  g+=`<text x="${m.l}" y="16" style="fill:var(--mute)">Visits per monument</text><text x="${m.l+w+m.r-2}" y="16" text-anchor="end" style="fill:var(--mute)">Share of all visits</text>`;
+  [1,50,100,n].forEach(r=>{if(r>n)return;const x=m.l+(r-.5)*bw;g+=`<text x="${x}" y="${m.t+h+18}" text-anchor="middle" style="fill:var(--mute)">${r}</text>`});
+  g+=`<text x="${m.l+w/2}" y="${H-8}" text-anchor="middle" style="fill:var(--mute)">${W<600?'Rank, most to least visited':'Ticketed monuments ranked from most visited (rank 1) to least visited'}</text>`;
+  csvg.innerHTML=g+bars+`<path d="${line}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-opacity=".75"/>`+
+    (cHi>=0?`<line x1="${m.l+cHi*bw+bw/2}" x2="${m.l+cHi*bw+bw/2}" y1="${m.t-6}" y2="${m.t+h}" stroke="var(--ink)" stroke-dasharray="3 3"/><circle cx="${m.l+cHi*bw+bw/2}" cy="${m.t+h-cList[cHi].cum*h}" r="5" fill="var(--ink)"/>`:'')};
+const cIdx=e=>{if(!cGeom)return -1;const b=csvg.getBoundingClientRect(),x=e.clientX-b.left;const i=Math.floor((x-cGeom.m.l)/cGeom.bw);return i>=0&&i<cGeom.n?i:-1};
+const readC=i=>{cHi=i;drawCrowds();if(i<0){$('#cread').classList.remove('on');return}const o=cList[i];$('#cread').classList.add('on');
+  $('#cval').textContent=(o.cum*100).toFixed(1)+'%';$('#clab').textContent=`of all visits go to the top ${i+1} ${i?'monuments':'monument'} · #${i+1} ${o.t.n}`};
+csvg.addEventListener('pointermove',e=>readC(cIdx(e)));
+csvg.addEventListener('pointerleave',()=>{if(!card.classList.contains('on'))readC(-1)});
+const crowdCard=i=>{const o=cList[i],t=o.t,ch=t.d24!=null&&t.d23?((t.d24+t.f24)/(t.d23+t.f23)-1)*100:null;
+  show(`<div class="k">#${i+1} of ${cList.length} · ${esc(t.c)} circle</div><h3 class="disp">${esc(t.n)}</h3>
+  <dl><dt>Indian visitors 2024-25</dt><dd class="num">${fmt(t.d24)}</dd><dt>Foreign visitors 2024-25</dt><dd class="num">${fmt(t.f24)}</dd>
+  <dt>Indian visitors 2023-24</dt><dd class="num">${fmt(t.d23)}</dd><dt>Foreign visitors 2023-24</dt><dd class="num">${fmt(t.f23)}</dd>
+  <dt>Change in all visits</dt><dd class="num">${ch==null?'–':(ch>0?'+':'')+ch.toFixed(1)+'%'}</dd>
+  <dt>Share of all visits</dt><dd class="num">${(o.v/cGeom.tot*100).toFixed(2)}%</dd></dl>`)};
+csvg.addEventListener('click',e=>{const i=cIdx(e);if(i>=0){readC(i);crowdCard(i)}});
+$('#ch-crowds .tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.y){yr=b.dataset.y;$$('[data-y]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  if(b.dataset.w){who=b.dataset.w;$$('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b))}cHi=-1;hide();$('#cread').classList.remove('on');drawCrowds()});
+$('#q').addEventListener('input',()=>{cHi=-1;drawCrowds();const q=$('#q').value.trim().toLowerCase();if(!q)return;
+  const i=cList.findIndex(o=>o.t.n.toLowerCase().includes(q)||o.t.c.toLowerCase().includes(q));if(i>=0){readC(i);crowdCard(i)}});
+
+/* 3 map */
+const mc=$('#mc'),tip=$('#tip');let PTS=[],TP=[],grow=1,mSel=null;
+const drawMap=()=>{if(!M)return;const W=mc.clientWidth,H=mc.clientHeight;if(!W)return;const dpr=devicePixelRatio||1;mc.width=W*dpr;mc.height=H*dpr;
+  const x=mc.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+  const k=Math.cos(22*Math.PI/180),s=Math.min((W-16)/(29.8*k),(H-16)/31.5),ox=(W-29.8*k*s)/2,oy=(H-31.5*s)/2,P=(la,lo)=>[ox+(lo-68)*k*s,oy+(37.3-la)*s];
+  const pre=$('#tPrecise').getAttribute('aria-pressed')==='true',dots=$('#tDots').getAttribute('aria-pressed')==='true',stone=color('--stone'),red=color('--red'),ink=color('--ink');PTS=[];
+  const dr=Math.max(1.8,Math.min(3.2,s/9));
+  M.rows.forEach(r=>{if(r[5]==null||(pre&&r[7]<2))return;const[px,py]=P(r[5],r[6]);PTS.push([px,py,r]);if(dots){x.fillStyle=stone;x.beginPath();x.arc(px,py,dr,0,7);x.fill()}});
+  TP=[];if($('#tTick').getAttribute('aria-pressed')==='true'){const vs=T.filter(t=>t.lat&&t.d24!=null).sort((a,b)=>(b.d24+b.f24)-(a.d24+a.f24)),mx=vs[0].d24+vs[0].f24;
+    vs.forEach(t=>{const v=t.d24+t.f24,[px,py]=P(t.lat,t.lon),rad=Math.max(2.5,Math.sqrt(v/mx)*Math.min(34,W/20))*grow;TP.push([px,py,rad,t,v]);
+      x.globalAlpha=.68;x.fillStyle=red;x.beginPath();x.arc(px,py,rad,0,7);x.fill();x.globalAlpha=1;x.strokeStyle=color('--bg');x.lineWidth=1;x.stroke()})}
+  mapLegend(P,s,W,red,stone);
+  if(mSel){x.strokeStyle=ink;x.lineWidth=2;x.beginPath();x.arc(mSel[0],mSel[1],(mSel[2]||4)+5,0,7);x.stroke()}};
+const mapLegend=(P,s,W)=>{const vs=T.filter(t=>t.d24!=null),mx=Math.max(...vs.map(t=>t.d24+t.f24)),r=v=>Math.max(2.5,Math.sqrt(v/mx)*Math.min(34,W/20));
+  const keys=[1e5,1e6,5e6].map(v=>[v,r(v)]),hgt=Math.ceil(2*keys[2][1])+2;let xx=2,c='';
+  keys.forEach(([v,rr])=>{c+=`<circle cx="${xx+rr}" cy="${hgt-rr-1}" r="${rr}" fill="var(--red)" fill-opacity=".55"/><text x="${xx+2*rr+4}" y="${hgt-4}" style="fill:var(--mute);font-size:12px;stroke-width:0">${v/1e5} lakh</text>`;xx+=2*rr+52});
+  $('#mleg').innerHTML=`<span><i class="sw" style="background:var(--stone);border-radius:50%"></i>Protected monument, no ticket</span><span><i class="sw" style="background:var(--red);opacity:.7;border-radius:50%"></i>Ticketed monument</span><span style="display:inline-flex;align-items:center;gap:8px">Circle size = visits 2024-25 <svg width="${xx}" height="${hgt}" style="overflow:visible">${c}</svg></span>`};
+const growMap=()=>{if(RM||!T.length){grow=1;drawMap();return}const t0=performance.now();const f=t=>{grow=Math.min(1,(t-t0)/900);grow=1-(1-grow)**3;drawMap();if(grow<1)requestAnimationFrame(f)};grow=0;requestAnimationFrame(f)};
+const near=e=>{const b=mc.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=null,bd=1e9;
+  for(const p of TP){const d=Math.hypot(p[0]-mx,p[1]-my);if(d<=p[2]+3&&d<bd){bd=d;best={k:'t',p}}}
+  if(!best&&$('#tDots').getAttribute('aria-pressed')==='true')for(const p of PTS){const d=Math.hypot(p[0]-mx,p[1]-my);if(d<8&&d<bd){bd=d;best={k:'m',p}}}
+  return{best,mx,my,b}};
+mc.addEventListener('pointermove',e=>{const{best,mx,my,b}=near(e);if(!best){tip.style.display='none';return}
+  tip.textContent=best.k==='t'?`${best.p[3].n} · ${fmt(best.p[4])} visits`:best.p[2][0];tip.style.display='block';
+  tip.style.left=Math.max(4,Math.min(mx+12,b.width-250))+'px';tip.style.top=(my+14)+'px'});
+mc.addEventListener('pointerleave',()=>tip.style.display='none');
+mc.addEventListener('click',e=>{const{best}=near(e);if(!best){mSel=null;drawMap();hide();return}tip.style.display='none';
+  if(best.k==='t'){const[px,py,rad,t,v]=best.p;mSel=[px,py,rad];const rank=T.filter(x=>x.d24!=null).sort((a,b)=>(b.d24+b.f24)-(a.d24+a.f24)).indexOf(t)+1;
+    show(`<div class="k">Ticketed · ${esc(t.c)} circle · rank ${rank}</div><h3 class="disp">${esc(t.n)}</h3><dl><dt>Visits 2024-25</dt><dd class="num">${fmt(v)}</dd><dt>of which foreign</dt><dd class="num">${fmt(t.f24)}</dd><dt>State</dt><dd>${esc(t.s)}</dd></dl>${t.g!=='confirmed_name_search'?'<p class="k">Location approximate.</p>':''}`)}
+  else{const[px,py,r]=best.p;mSel=[px,py,3];const q=['district centre','town','same place','precise'][r[7]]||'unknown';
+    show(`<div class="k">Protected by ASI${r[5]!=null&&r[9]?' · within 5 km of a ticketed site':''}</div><h3 class="disp">${esc(r[0])}</h3><dl><dt>Locality</dt><dd>${esc(r[1]||'–')}</dd><dt>District</dt><dd>${esc(r[2])}</dd><dt>State</dt><dd>${esc(M.states[r[3]])}</dd><dt>ASI circle</dt><dd>${esc(M.circles[r[4]])}</dd><dt>Location</dt><dd>${q}</dd></dl>${r[8]&&r[7]>=2?`<p><a href="https://www.wikidata.org/wiki/${esc(r[8])}" style="color:var(--red)">Wikidata record</a></p>`:''}`)}
+  drawMap()});
+['#tPrecise','#tTick','#tDots'].forEach(s=>$(s).addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');mSel=null;hide();drawMap();
+  const pre=$('#tPrecise').getAttribute('aria-pressed')==='true';$('#mread').classList.toggle('on',pre||s!=='#tPrecise');$('#mval').textContent=fmt(PTS.length);$('#mlab').textContent=`protected monuments placed on the map${pre?', precise locations only':''}, of 3,698`}));
+
+/* 4 care */
+let metric='v',cSel=null;
+const ssvg=$('#ssvg');
+const TITLE={v:'Visits in 2024-25 compared with the number of protected monuments, by ASI circle',spm:'Conservation spending per protected monument in 2024-25, by ASI circle',stm:'Staff in post per protected monument, by ASI circle',vac:'Share of sanctioned staff posts that are vacant, by ASI circle'};
+const MET={v:['Visits 2024-25 (log scale)',c=>c.v,true,v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?Math.round(v/1e3)+'k':v],spm:['Spend per protected monument, ₹ lakh',c=>c.spm,false,v=>v.toFixed(0)],
+  stm:['Staff in post per monument',c=>c.st&&c.pm?c.st/c.pm:null,false,v=>v.toFixed(1)],vac:['Vacant posts, % of sanctioned',c=>c.ss?(c.ss-c.st)/c.ss*100:null,false,v=>v.toFixed(0)+'%']};
+const careRows=()=>C.map(c=>({...c,spm:c.sp!=null&&c.pm?c.sp*100/(c.c==='Bhubaneswar'?c.pm+((C.find(x=>x.c==='Puri')||{}).pm||0):c.pm):null}));
+const drawCare=()=>{if(!C.length)return;const W=ssvg.clientWidth,H=ssvg.clientHeight;if(!W)return;const[lab,get,log,tf]=MET[metric],R=careRows(),m={l:58,r:18,t:30,b:66},w=W-m.l-m.r,h=H-m.t-m.b;$('#stitle').textContent=TITLE[metric];
+  const vals=R.map(get).filter(v=>v!=null),hi=Math.max(...vals),lo=log?1e4:0;
+  const Y=v=>log?m.t+h-(Math.log10(v)-4)/(Math.log10(hi*1.3)-4)*h:m.t+h-v/(hi*1.08)*h,X=v=>m.l+v/300*w;
+  const nice=x=>{const e=10**Math.floor(Math.log10(x)),f=x/e;return(f<=1?1:f<=2?2:f<=5?5:10)*e},st=nice(hi/5),ticks=log?[1e4,1e5,1e6,1e7].filter(v=>v<hi*1.3):Array.from({length:Math.floor(hi*1.08/st)+1},(_,i)=>i*st);
+  let g=ticks.map(v=>`<line x1="${m.l}" x2="${m.l+w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" style="fill:var(--mute)">${tf(v)}</text>`).join('');
+  g+=[0,100,200,300].map(v=>`<text x="${X(v)}" y="${m.t+h+38}" text-anchor="middle" style="fill:var(--mute)">${v}</text>`).join('');
+  g+=`<text x="${m.l-50}" y="16" style="fill:var(--mute)">↑ ${lab}</text><text x="${m.l+w/2}" y="${H-6}" text-anchor="middle" style="fill:var(--mute)">Number of protected monuments in the circle →</text>`;
+  if(log)g+=`<text x="${m.l+w}" y="${m.t+h+18}" text-anchor="end" style="fill:var(--mute);font-size:12px">bottom row: no ticketed monument</text>`;
+  const byV=R.filter(c=>get(c)!=null).sort((a,b)=>get(b)-get(a)),byP=[...R].sort((a,b)=>b.pm-a.pm),want=new Set([...byV.slice(0,W<600?2:4),byV[byV.length-1],...byP.slice(0,2)].filter(Boolean).map(c=>c.c));
+  const boxes=[],ok=(x,y,wd)=>{if(x+wd>W-4)return false;for(const b of boxes)if(x<b[0]+b[2]&&b[0]<x+wd&&Math.abs(y-b[1])<15)return false;boxes.push([x,y,wd]);return true};
+  g+=R.map(c=>{const v=get(c),y=v==null?m.t+h+16:Y(v),r=Math.max(4,Math.sqrt(c.sp||0)*Math.min(3,W/300)),on=cSel===c.c,cx=X(c.pm||0);
+    const lab=(on||want.has(c.c))&&ok(cx+r+4,y,c.c.length*7.2+6);
+    return `<g data-c="${esc(c.c)}" style="transform:translate(${cx}px,${y}px);transition:transform .6s cubic-bezier(.3,.7,.2,1);cursor:pointer"><circle r="${r}" fill="${v==null?'var(--stone)':'var(--red)'}" fill-opacity="${on?.95:.5}" stroke="var(--ink)" stroke-opacity="${on?1:.35}" stroke-width="${on?2:1}"/>${lab?`<text x="${r+5}" y="4" style="font-weight:${on?700:500}">${esc(c.c)}</text>`:''}</g>`}).join('');
+  ssvg.innerHTML=g};
+ssvg.addEventListener('click',e=>{const gEl=e.target.closest('g[data-c]');if(!gEl){cSel=null;drawCare();hide();return}cSel=gEl.dataset.c;drawCare();
+  const c=careRows().find(x=>x.c===cSel);
+  show(`<div class="k">ASI circle</div><h3 class="disp">${esc(c.c)}</h3><dl><dt>Protected monuments</dt><dd class="num">${fmt(c.pm)}</dd><dt>Ticketed</dt><dd class="num">${c.tk??'–'}</dd><dt>Visits 2024-25</dt><dd class="num">${fmt(c.v)}</dd>
+  <dt>Conservation spend 2024-25</dt><dd class="num">${c.sp==null?'in Bhubaneswar':'₹'+c.sp+' cr'}</dd><dt>Per monument</dt><dd class="num">${c.spm==null?'–':'₹'+c.spm.toFixed(1)+' lakh'}</dd>
+  <dt>Staff in post / sanctioned</dt><dd class="num">${fmt(c.st)} / ${fmt(c.ss)}</dd></dl>${c.c==='Bhubaneswar'?'<p class="k">Spend per monument shared with Puri circle.</p>':''}`)});
+$$('[data-m]').forEach(b=>b.addEventListener('click',()=>{metric=b.dataset.m;$$('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCare()}));
+let sortK='pm',sortD=-1;
+const drawTable=()=>{const R=careRows().map(c=>({...c,vac:c.ss!=null&&c.st!=null?c.ss-c.st:null}));
+  R.sort((a,b)=>{const x=a[sortK],y=b[sortK];if(x==null)return 1;if(y==null)return -1;return(typeof x==='string'?x.localeCompare(y):x-y)*sortD});
+  const H=[['c','Circle'],['pm','Protected'],['tk','Ticketed'],['st','Staff'],['vac','Vacant'],['sp','Spend ₹ cr'],['spm','₹ lakh / monument'],['v','Visits']];
+  $('#tbl').innerHTML=`<table style="border-collapse:collapse;width:100%;font-size:14px"><thead><tr>${H.map(([k,l])=>`<th data-k="${k}" style="text-align:${k==='c'?'left':'right'};padding:8px;border-bottom:1px solid var(--rule);cursor:pointer;white-space:nowrap;color:${k===sortK?'var(--red)':'inherit'}">${l}</th>`).join('')}</tr></thead><tbody>${
+    R.map(c=>`<tr>${H.map(([k])=>{let v=c[k];v=k==='c'?esc(v):k==='sp'?(v??'–'):k==='spm'?(v==null?'–':v.toFixed(1)):k==='tk'?(v??'–'):fmt(v);return `<td class="${k==='c'?'':'num'}" style="text-align:${k==='c'?'left':'right'};padding:7px 8px;border-bottom:1px solid var(--rule)">${v}</td>`}).join('')}</tr>`).join('')}</tbody></table>`};
+$('#tbl').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;sortD=k===sortK?-sortD:(k==='c'?1:-1);sortK=k;drawTable()});
+$('#tTable').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);$('#tbl').hidden=!on;if(on)drawTable();hide()});
+
+/* 5 forgotten */
+const misvg=$('#misvg');let pick=null,drop=0;
+const drawMeet=()=>{if(!M)return;const W=misvg.clientWidth,H=misvg.clientHeight;if(!W)return;const k=Math.cos(22*Math.PI/180),s=Math.min((W-16)/(29.8*k),(H-16)/31.5),ox=(W-29.8*k*s)/2,oy=(H-31.5*s)/2,P=(la,lo)=>[ox+(lo-68)*k*s,oy+(37.3-la)*s];
+  let d='';M.rows.forEach(r=>{if(r[5]==null)return;const[px,py]=P(r[5],r[6]);d+=`M${px.toFixed(1)},${py.toFixed(1)}h0.01`});
+  let h=`<path d="${d}" stroke="var(--stone)" stroke-opacity="${pick?.8:.35}" stroke-width="${Math.max(2,s/10)}" stroke-linecap="round" style="transition:stroke-opacity .5s"/>`;
+  if(pick&&pick[5]!=null){const[px,py]=P(pick[5],pick[6]);h+=`<g style="transform:translate(${px}px,${py}px)"><circle r="22" fill="none" stroke="var(--red)" stroke-width="2" style="animation:${RM?'none':'ping 1.2s ease-out'}"/><circle r="6" fill="var(--red)"/></g>`}
+  misvg.innerHTML=h+`<style>@keyframes ping{from{r:70;opacity:0}to{r:22;opacity:1}}</style>`};
+$('#draw').addEventListener('click',()=>{const pool=M.rows.filter(r=>!r[9]);pick=pool[Math.floor(Math.random()*pool.length)];drawMeet();
+  const b=$('#draw');b.textContent='Draw another';b.parentElement.style.placeItems='start start';b.style.minHeight='44px';b.style.fontSize='15px';b.style.padding='0 18px';
+  const loc=pick[5]==null?'Location not yet matched':pick[7]<2?'Approximate location':'';
+  show(`<div class="k">No ticketed site within 5 km · one of ${fmt(pool.length)}</div><h3 class="disp">${esc(pick[0])}</h3><dl><dt>Locality</dt><dd>${esc(pick[1]||'–')}</dd><dt>District</dt><dd>${esc(pick[2])}</dd><dt>State</dt><dd>${esc(M.states[pick[3]])}</dd><dt>ASI circle</dt><dd>${esc(M.circles[pick[4]])}</dd></dl>${loc?`<p class="k">${loc}</p>`:''}${pick[8]&&pick[7]>=2?`<p><a href="https://www.wikidata.org/wiki/${esc(pick[8])}" style="color:var(--red)">Wikidata record</a></p>`:''}`)});
+
+/* wiring */
+const DRAW={scale:drawScale,crowds:drawCrowds,map:drawMap,care:drawCare,meet:drawMeet};
+const ro=new ResizeObserver(()=>DRAW[ch]?.());ro.observe($('#stage'));
+go(location.hash.slice(1)||'scale');
+Promise.all(['data/ticketed.json','data/circles.json','data/monuments.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()})))
+ .then(([t,c,m])=>{T=t;C=c;M=m;DRAW[ch]?.();if(ch==='map')growMap()})
+ .catch(()=>show('<h3 class="disp">Data could not be loaded</h3><p>Reload the page to try again.</p>'));
+}
+</script>
+</body>
+</html>
