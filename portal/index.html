@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <title>Protected Monuments and Visitors in India</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
@@ -50,6 +51,7 @@ nav button{flex:none;min-height:36px;padding:0 12px;font-size:14px}
     <button data-ch="scale">Scale</button><button data-ch="crowds">Crowds</button><button data-ch="map">Map</button>
     <button data-ch="care">Care</button><button data-ch="meet">Forgotten</button><button data-ch="sources">Sources</button>
   </nav>
+  <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"></button>
   <button id="help" aria-label="What am I looking at?" title="What am I looking at?">?</button>
 </header>
 
@@ -177,6 +179,10 @@ nav button[aria-pressed=true]{background:transparent;color:#fff;box-shadow:inset
 #card h3.num{font-variant-numeric:normal}
 .read span{font-size:16px}
 .hint{font-size:14px}
+.theme-toggle{width:36px;height:36px;min-height:0;padding:0;border:0;background:none;color:rgb(255 255 255 / .75);display:grid;place-items:center;flex:none;border-radius:50%}
+.theme-toggle::before{content:"";width:14px;height:14px;border:1.5px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.theme-toggle:hover{color:#fff}
+@media(max-width:700px){.theme-toggle{order:2}}
 #card{background:var(--slate);color:#eef1f5;border:0;border-radius:6px;box-shadow:none;padding:20px 22px 18px}
 #card h3{font-family:"Schibsted Grotesk",sans-serif;font-weight:700;letter-spacing:-.02em;color:#fff}
 #card .k,#card dt{color:rgb(238 241 245 / .62)}
@@ -299,7 +305,7 @@ const mapLegend=(P,s,W)=>{const vs=T.filter(t=>t.d24!=null),mx=Math.max(...vs.ma
   const keys=[1e5,1e6,5e6].map(v=>[v,r(v)]),hgt=Math.ceil(2*keys[2][1])+2;let xx=2,c='';
   keys.forEach(([v,rr])=>{c+=`<circle cx="${xx+rr}" cy="${hgt-rr-1}" r="${rr}" fill="var(--red)" fill-opacity=".55"/><text x="${xx+2*rr+4}" y="${hgt-4}" style="fill:var(--mute);font-size:12px;stroke-width:0">${v/1e5} lakh</text>`;xx+=2*rr+52});
   $('#mleg').innerHTML=`<span><i class="sw" style="background:var(--stone);border-radius:50%"></i>Protected monument, no ticket</span><span><i class="sw" style="background:var(--red);opacity:.7;border-radius:50%"></i>Ticketed monument</span><span style="display:inline-flex;align-items:center;gap:8px">Circle size = visits 2024-25 <svg width="${xx}" height="${hgt}" style="overflow:visible">${c}</svg></span>`};
-const growMap=()=>{if(RM||!T.length){grow=1;drawMap();return}const t0=performance.now();const f=t=>{grow=Math.min(1,(t-t0)/900);grow=1-(1-grow)**3;drawMap();if(grow<1)requestAnimationFrame(f)};grow=0;requestAnimationFrame(f)};
+const growMap=()=>{if(RM||!T.length){grow=1;drawMap();return}const t0=performance.now();const f=t=>{grow=Math.max(0,Math.min(1,(t-t0)/900));grow=1-(1-grow)**3;drawMap();if(grow<1)requestAnimationFrame(f)};grow=0;requestAnimationFrame(f)};
 const near=e=>{const b=mc.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=null,bd=1e9;
   for(const p of TP){const d=Math.hypot(p[0]-mx,p[1]-my);if(d<=p[2]+3&&d<bd){bd=d;best={k:'t',p}}}
   if(!best&&$('#tDots').getAttribute('aria-pressed')==='true')for(const p of PTS){const d=Math.hypot(p[0]-mx,p[1]-my);if(d<8&&d<bd){bd=d;best={k:'m',p}}}
@@ -365,6 +371,12 @@ $('#draw').addEventListener('click',()=>{const pool=M.rows.filter(r=>!r[9]);pick
   const loc=pick[5]==null?'Location not yet matched':pick[7]<2?'Approximate location':'';
   show(`<div class="k">No ticketed site within 5 km · one of ${fmt(pool.length)}</div><h3 class="disp">${esc(pick[0])}</h3><dl><dt>Locality</dt><dd>${esc(pick[1]||'–')}</dd><dt>District</dt><dd>${esc(pick[2])}</dd><dt>State</dt><dd>${esc(M.states[pick[3]])}</dd><dt>ASI circle</dt><dd>${esc(M.circles[pick[4]])}</dd></dl>${loc?`<p class="k">${loc}</p>`:''}${pick[8]&&pick[7]>=2?`<p><a href="https://www.wikidata.org/wiki/${esc(pick[8])}" style="color:var(--red)">Wikidata record</a></p>`:''}`)});
 
+/* theme toggle (same behaviour and storage key as sumegh.in) */
+{const btn=$('.theme-toggle'),root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+ const cur=()=>root.getAttribute('data-theme')||(mq.matches?'dark':'light');
+ const label=()=>{const n=cur()==='dark'?'light':'dark';btn.setAttribute('aria-label','Switch to '+n+' mode');btn.title='Switch to '+n+' mode'};
+ btn.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label();requestAnimationFrame(()=>DRAW[ch]?.())});
+ mq.addEventListener?.('change',()=>{label();DRAW[ch]?.()});label()}
 /* wiring */
 const DRAW={scale:drawScale,crowds:drawCrowds,map:drawMap,care:drawCare,meet:drawMeet};
 const ro=new ResizeObserver(()=>DRAW[ch]?.());ro.observe($('#stage'));

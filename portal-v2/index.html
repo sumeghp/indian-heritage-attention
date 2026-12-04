@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <title>Protected Monuments and Visitors in India (3D)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,31 +14,35 @@
    COLOUR cool grey ground, ink points, matte ultramarine blocks for the visited, ink pin for the forgotten
    TYPE Manrope throughout
    LAYOUT canvas fills the screen; title top-left, help top-right, chapter pills bottom-centre, a glass card on click */
-:root{color-scheme:light;--night:#f2f4f6;--bone:#151a21;--stone:#5f6873;--red:#2340c8;--glass:rgb(255 255 255 / .92);--line:rgb(21 26 33 / .12)}
+:root{color-scheme:light;--night:#f2f4f6;--bone:#151a21;--stone:#5f6873;--red:#2340c8;--glass:rgb(255 255 255 / .92);--line:rgb(21 26 33 / .12);--onink:#fff;--cardp:#39414b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--night:#111216;--bone:#e9ebf0;--stone:#a3a5ad;--red:#8ea2ff;--glass:rgb(27 28 33 / .92);--line:rgb(236 235 230 / .14);--onink:#111216;--cardp:#cfd2da}}
+:root[data-theme="dark"]{color-scheme:dark;--night:#111216;--bone:#e9ebf0;--stone:#a3a5ad;--red:#8ea2ff;--glass:rgb(27 28 33 / .92);--line:rgb(236 235 230 / .14);--onink:#111216;--cardp:#cfd2da}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;background:var(--night);color:var(--bone);font:15px/1.5 Manrope,system-ui,sans-serif;overflow:hidden}
 canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
 button{font:inherit;color:var(--bone);background:var(--glass);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-button:hover{border-color:rgb(21 26 33 / .35)}button[aria-pressed=true]{background:var(--bone);color:#fff;border-color:var(--bone)}
+button:hover{border-color:var(--stone)}button[aria-pressed=true]{background:var(--bone);color:var(--onink);border-color:var(--bone)}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .ui{position:fixed;z-index:3}
 #title{left:max(3vw,16px);top:24px;font-size:16px;font-weight:500;line-height:1;pointer-events:none}
 #help{right:max(3vw,16px);top:16px;width:42px;padding:0;font-weight:700}
+.theme-toggle{right:calc(max(3vw,16px) + 50px);top:16px;width:42px;min-height:40px;padding:0;display:grid;place-items:center}
+.theme-toggle::before{content:"";width:14px;height:14px;border:1.5px solid currentColor;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 #nav{left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none}
 #nav button{background:transparent;border-color:transparent;flex:none}
-#nav button[aria-pressed=true]{background:var(--bone);color:#fff}
+#nav button[aria-pressed=true]{background:var(--bone);color:var(--onink)}
 #ctl{left:50%;bottom:84px;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px)}
 #read{left:max(3vw,16px);top:70px;pointer-events:none;opacity:0;transition:opacity .35s;max-width:min(560px,80vw)}
 #read.on{opacity:1}
 #read b{display:block;font:600 clamp(34px,5vw,52px)/1 Manrope,sans-serif;letter-spacing:-.02em;color:var(--bone);font-variant-numeric:tabular-nums}
 #read span{display:block;color:var(--stone);font-size:15px;margin-top:6px}
-#tip{position:fixed;z-index:4;pointer-events:none;background:var(--bone);color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;display:none;max-width:260px}
+#tip{position:fixed;z-index:4;pointer-events:none;background:var(--bone);color:var(--onink);font-size:13px;padding:6px 10px;border-radius:8px;display:none;max-width:260px}
 #card{right:max(3vw,16px);top:76px;width:min(360px,calc(100% - 32px));max-height:calc(100% - 180px);overflow:auto;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:18px 20px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;transform:translateY(-8px);pointer-events:none;transition:.3s ease}
 #card.on{opacity:1;transform:none;pointer-events:auto}
 #card .k{font-size:12px;color:var(--stone);text-transform:none}
 #card h3{font:600 21px/1.2 Manrope,sans-serif;margin:4px 34px 10px 0}#card h3.long{font-size:17px}
-#card p{margin:.5em 0;color:#39414b}
+#card p{margin:.5em 0;color:var(--cardp)}
 #card dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:8px 0 0}
 #card dt{color:var(--stone)}#card dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 #card a{color:var(--red)}
@@ -52,6 +57,7 @@ button:hover{border-color:rgb(21 26 33 / .35)}button[aria-pressed=true]{backgrou
 <canvas id="gl" aria-label="Three-dimensional view of India's monuments"></canvas>
 <div id="load">Gathering 1,84,000 points…</div>
 <div class="ui" id="title">Protected Monuments and Visitors in India</div>
+<button class="ui theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"></button>
 <button class="ui" id="help" aria-label="What am I looking at?">?</button>
 <div class="ui" id="read"><b id="rv"></b><span id="rl"></span></div>
 <div class="ui" id="ctl"></div>
@@ -83,7 +89,7 @@ const cv=$('#gl');let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){window.__fatal=true;$('#load').textContent='This 3D view needs WebGL, which is turned off or unavailable in this browser. Try Chrome, Edge, Safari or Firefox with hardware acceleration on, or open version 1.';throw e}
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 const scene=new THREE.Scene();const NIGHT=new THREE.Color('#f2f4f6');scene.background=NIGHT;scene.fog=new THREE.FogExp2(NIGHT,.0026);
-scene.add(new THREE.HemisphereLight('#ffffff','#d5dae0',1.6));const sun=new THREE.DirectionalLight('#ffffff',1.4);sun.position.set(-40,90,60);scene.add(sun);
+const hemi=new THREE.HemisphereLight('#ffffff','#d5dae0',1.6);scene.add(hemi);const sun=new THREE.DirectionalLight('#ffffff',1.4);sun.position.set(-40,90,60);scene.add(sun);
 const cam=new THREE.PerspectiveCamera(50,1,.1,2000);cam.position.set(0,0,220);
 const controls=new OrbitControls(cam,cv);controls.enableDamping=true;controls.dampingFactor=.06;controls.maxDistance=420;controls.minDistance=8;controls.enablePan=false;
 
@@ -107,7 +113,7 @@ for(let j=0;j<Math.min(reg.length,3698-145);j++){const r=reg[j],i=145+j,v=geo(r[
 const pg=new THREE.BufferGeometry();
 pg.setAttribute('position',new THREE.BufferAttribute(pos,3));pg.setAttribute('aMap',new THREE.BufferAttribute(map,3));
 pg.setAttribute('aLevel',new THREE.BufferAttribute(lvl,1));pg.setAttribute('aSeed',new THREE.BufferAttribute(seed,1));pg.setAttribute('aHas',new THREE.BufferAttribute(has,1));
-const U={uStage:{value:0},uMorph:{value:0},uTime:{value:0},uPix:{value:1},uDim:{value:0}};
+const U={uStage:{value:0},uMorph:{value:0},uTime:{value:0},uPix:{value:1},uDim:{value:0},uInk:{value:new THREE.Color(.12,.14,.17)},uAcc:{value:new THREE.Color(.14,.25,.78)}};
 const pmat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,
  vertexShader:`attribute vec3 aMap;attribute float aLevel,aSeed,aHas;uniform float uStage,uMorph,uTime,uPix,uDim;varying float vA,vT;
  void main(){float a=clamp(aLevel-uStage+1.,0.,1.);vec3 d=normalize(position+vec3(.001));
@@ -116,8 +122,8 @@ const pmat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:fals
   vec3 p=mix(cloud,aMap,m*aHas);
   vA=mix(a,aHas,m)*(1.-uDim*.6)*mix(.35,.9,step(1.5,aLevel));vT=step(2.5,aLevel);
   vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=clamp(uPix*(1.+vT*1.4+m*.5)*(200./-mv.z),1.,6.);gl_Position=projectionMatrix*mv;}`,
- fragmentShader:`varying float vA,vT;void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;
-  vec3 col=mix(vec3(.12,.14,.17),vec3(.14,.25,.78),vT);gl_FragColor=vec4(col,vA*smoothstep(.5,.35,d));}`});
+ fragmentShader:`uniform vec3 uInk,uAcc;varying float vA,vT;void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;
+  vec3 col=mix(uInk,uAcc,vT);gl_FragColor=vec4(col,vA*smoothstep(.5,.35,d));}`});
 scene.add(new THREE.Points(pg,pmat));
 
 /* columns of light for ticketed monuments */
@@ -158,7 +164,7 @@ const go=c=>{ch=c;hide();unread();beacon.material.opacity=ring.material.opacity=
     setGoal(new THREE.Vector3(DIST[stage]*.35,DIST[stage]*.22,DIST[stage]),new THREE.Vector3());want.stage=stage}
   if(c==='map'){want.stage=2;want.morph=1;want.col=1;want.sky=0;want.dim=0;setGoal(new THREE.Vector3(8,88,86),new THREE.Vector3(0,0,10))}
   if(c==='skyline'){want.morph=1;want.col=1;want.sky=1;want.dim=.8;setGoal(new THREE.Vector3(-60,30,95),new THREE.Vector3(-25,14,-30))}
-  if(c==='forgotten'){want.morph=1;want.col=.25;want.sky=0;want.dim=0;ctl.innerHTML='<button id="draw" style="background:var(--bone);color:#fff;min-height:44px;padding:0 20px;font-weight:600">Draw a forgotten monument</button>';
+  if(c==='forgotten'){want.morph=1;want.col=.25;want.sky=0;want.dim=0;ctl.innerHTML='<button id="draw" style="background:var(--bone);color:var(--onink);min-height:44px;padding:0 20px;font-weight:600">Draw a forgotten monument</button>';
     setGoal(new THREE.Vector3(0,150,90),new THREE.Vector3(0,0,8))}
   if(location.hash.slice(1)!==c)history.replaceState(null,'','#'+c)};
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.ch)};
@@ -188,6 +194,16 @@ cv.addEventListener('pointerup',e=>{if(!downAt||Math.hypot(e.clientX-downAt[0],e
   if(i<0)return;const t=tick[i],chg=t.d23?((t.d24+t.f24)/(t.d23+t.f23)-1)*100:null;
   show(`<div class="k">#${i+1} of ${tick.length} · ${esc(t.c)} circle</div><h3>${esc(t.n)}</h3><dl><dt>Visits 2024-25</dt><dd>${fmt(t.d24+t.f24)}</dd><dt>of which foreign</dt><dd>${fmt(t.f24)}</dd><dt>Change on 2023-24</dt><dd>${chg==null?'–':(chg>0?'+':'')+chg.toFixed(1)+'%'}</dd><dt>Share of all visits</dt><dd>${((t.d24+t.f24)/TOT*100).toFixed(2)}%</dd></dl>${t.lat==null?'<p class="k">Not located on the map.</p>':''}`)});
 cv.addEventListener('pointerleave',()=>{tip.style.display='none'});
+
+/* theme toggle (same behaviour and storage key as sumegh.in) */
+const root=document.documentElement,mqd=matchMedia('(prefers-color-scheme: dark)'),btn=$('.theme-toggle');
+const curT=()=>root.getAttribute('data-theme')||(mqd.matches?'dark':'light');
+const applyTheme=()=>{const d=curT()==='dark',bg=new THREE.Color(d?'#111216':'#f2f4f6');scene.background=bg;scene.fog.color=bg;
+  U.uInk.value.set(d?'#d7dae2':'#1f242c');U.uAcc.value.set(d?'#8ea2ff':'#2340c8');cmat.color.set(d?'#6f86ff':'#2f4fd6');hemi.groundColor.set(d?'#2a2c33':'#d5dae0');
+  beacon.material.color.set(d?'#e9ebf0':'#151a21');ring.material.color.set(d?'#8ea2ff':'#2340c8');
+  const n=d?'light':'dark';btn.setAttribute('aria-label','Switch to '+n+' mode');btn.title='Switch to '+n+' mode'};
+btn.addEventListener('click',()=>{const n=curT()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}applyTheme()});
+mqd.addEventListener?.('change',applyTheme);applyTheme();
 
 /* loop */
 const resize=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();U.uPix.value=Math.min(devicePixelRatio,2)*(w<640?.8:1)};
