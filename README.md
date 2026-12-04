@@ -2,7 +2,7 @@
 
 Dataset, scripts and an interactive site on which parts of India's protected heritage are documented, protected, funded and visited.
 
-**Site:** https://sumegh.in/indian-heritage-attention/ ([2D version](https://sumegh.in/indian-heritage-attention/portal/) · [3D version](https://sumegh.in/indian-heritage-attention/portal-v2/))
+**Site:** https://sumegh.in/indian-heritage-attention/
 
 Dataset v0.1, 5 December 2026.
 
@@ -13,7 +13,7 @@ Built from official Government of India sources, with Wikidata used only for coo
 - `data/`: the clean CSVs (below)
 - `raw/`: the source PDFs and Wikidata download, with text extracts
 - `scripts/`: parsers and builders that turn `raw/` into `data/` and the site's JSON
-- `portal/`: the interactive site (2D) · `portal-v2/`: the 3D version
+- `portal/`: the interactive site
 
 ## Files (`data/`)
 
@@ -66,7 +66,7 @@ Built from official Government of India sources, with Wikidata used only for coo
 ## Reproducing
 
 `raw/` holds the downloaded PDFs and text; `scripts/` holds the parsers. Order:
-`parse_cpm.py` → `parse_annex.py` → `build_geo.py` → `link_geo.py` → `parse_footfall.py` → `clean_footfall.py` → `link_ticketed.py` → `geocode_ticketed_sparql.py` → `build_portal_data.py` (then copy `portal/data/*.json` into `portal-v2/data/`).
+`parse_cpm.py` → `parse_annex.py` → `build_geo.py` → `link_geo.py` → `parse_footfall.py` → `clean_footfall.py` → `link_ticketed.py` → `geocode_ticketed_sparql.py` → `build_portal_data.py`.
 Wikidata was under a 1-request-per-minute limit on 5 Dec 2026; rerunning the geocoder later may locate more monuments.
 
 ## Licence notes
